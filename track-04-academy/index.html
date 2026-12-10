@@ -20,10 +20,11 @@
     .btn-primary { background:var(--accent); color:var(--white); }
     .btn-secondary { border:1px solid var(--line); color:var(--ink); background:var(--white); }
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
-    .card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; }
-    .meta { font-family:ui-monospace,SFMono-Regular,monospace; font-size:12px; color:var(--sage); margin-bottom:6px; }
-    .card h3 { margin:0 0 8px; }
-    .card p { margin:0; color:var(--muted); font-size:14px; }
+    .card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:20px; display:flex; flex-direction:column; gap:8px; }
+    .meta { font-family:ui-monospace,SFMono-Regular,monospace; font-size:12px; color:var(--sage); margin-bottom:2px; }
+    .card h3 { margin:0; }
+    .card p { margin:0; color:var(--muted); font-size:14px; flex:1; }
+    .card-cta { display:inline-block; margin-top:8px; font-size:13px; font-weight:600; color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent); align-self:flex-start; padding-bottom:2px; }
     footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
   </style>
 </head>
@@ -37,16 +38,18 @@
     <h1>Clara's Syllabus &amp; Arthur's Field Notes</h1>
     <p class="lead">Concise 45-second visual explainers paired with printable summary cards and Anki spaced-repetition decks covering finance, SQL, Python, AI foundations, marketing, and practical focus habits.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="https://github.com/diko23/archival-craft-flow-studio/releases/download/v1.0.0/FIN01_us_final.mp4">Watch Sample Episode: FIN01 (MP4)</a>
-      <a class="btn btn-secondary" href="https://github.com/diko23/archival-craft-flow-studio/releases/download/v1.0.0/SQL01_us_final.mp4">Watch Sample Episode: SQL01 (MP4)</a>
+      <a class="btn btn-primary" href="https://kakdiko.gumroad.com/l/soszt" target="_blank" rel="noopener">Buy Complete 5-Course Bundle on Gumroad ($19)</a>
+      <a class="btn btn-secondary" href="https://kakdiko.gumroad.com/l/upyjj" target="_blank" rel="noopener">Buy Arthur's Field Notes Kit ($12)</a>
+      <a class="btn btn-secondary" href="https://github.com/diko23/archival-craft-flow-studio/releases/download/v1.0.0/FIN01_us_final.mp4">Watch Sample: FIN01 (MP4)</a>
+      <a class="btn btn-secondary" href="https://github.com/diko23/archival-craft-flow-studio/releases/download/v1.0.0/SQL01_us_final.mp4">Watch Sample: SQL01 (MP4)</a>
     </div>
     <div class="grid">
-      <div class="card"><div class="meta">DECK #01 · 10 EPISODES + CRASH COURSE · $15</div><h3>Entrepreneurial Finance Study Deck</h3><p>Cash flow vs profit, unit economics, break-even analysis, and runway modeling with printable cards and Anki deck.</p></div>
-      <div class="card"><div class="meta">DECK #02 · SQL FUNDAMENTALS · $15</div><h3>Database &amp; SQL Visual Study Deck</h3><p>Relational schemas, primary/foreign keys, ERDs, INNER vs LEFT JOIN, GROUP BY, and transactions.</p></div>
-      <div class="card"><div class="meta">DECK #03 · PYTHON &amp; ALGORITHMS · $15</div><h3>Python &amp; Algorithm Study Deck</h3><p>Variables, lists vs tuples, dictionaries, control flow, functions, OOP basics, and sorting complexity.</p></div>
-      <div class="card"><div class="meta">DECK #04 · FOUNDATION OF AI · $12</div><h3>AI Foundations Visual Deck</h3><p>Supervised vs unsupervised learning, NLP, computer vision, algorithmic bias, and data pipelines.</p></div>
-      <div class="card"><div class="meta">DECK #05 · ENTREPRENEURIAL MARKETING · $12</div><h3>Marketing Frameworks Study Deck</h3><p>STP segmentation, customer value proposition, B2B vs B2C buying cycles, and retention economics.</p></div>
-      <div class="card"><div class="meta">DECK #06 · ARTHUR'S FIELD NOTES · $12</div><h3>Quiet Focus &amp; Habit Systems Kit</h3><p>Attention residue, spacing effect, testing effect, and friction design built as 1-page printable field notes.</p></div>
+      <div class="card"><div class="meta">DECK #01 · INCLUDED IN 5-COURSE BUNDLE ($19)</div><h3>Entrepreneurial Finance Study Deck</h3><p>Cash flow vs profit, unit economics, break-even analysis, and runway modeling with printable cards and Anki deck.</p><a class="card-cta" href="https://kakdiko.gumroad.com/l/soszt" target="_blank" rel="noopener">Get Complete 5-Course Bundle ($19)</a></div>
+      <div class="card"><div class="meta">DECK #02 · INCLUDED IN 5-COURSE BUNDLE ($19)</div><h3>Database &amp; SQL Visual Study Deck</h3><p>Relational schemas, primary/foreign keys, ERDs, INNER vs LEFT JOIN, GROUP BY, and transactions.</p><a class="card-cta" href="https://kakdiko.gumroad.com/l/soszt" target="_blank" rel="noopener">Get Complete 5-Course Bundle ($19)</a></div>
+      <div class="card"><div class="meta">DECK #03 · INCLUDED IN 5-COURSE BUNDLE ($19)</div><h3>Python &amp; Algorithm Study Deck</h3><p>Variables, lists vs tuples, dictionaries, control flow, functions, OOP basics, and sorting complexity.</p><a class="card-cta" href="https://kakdiko.gumroad.com/l/soszt" target="_blank" rel="noopener">Get Complete 5-Course Bundle ($19)</a></div>
+      <div class="card"><div class="meta">DECK #04 · INCLUDED IN 5-COURSE BUNDLE ($19)</div><h3>AI Foundations Visual Deck</h3><p>Supervised vs unsupervised learning, NLP, computer vision, algorithmic bias, and data pipelines.</p><a class="card-cta" href="https://kakdiko.gumroad.com/l/soszt" target="_blank" rel="noopener">Get Complete 5-Course Bundle ($19)</a></div>
+      <div class="card"><div class="meta">DECK #05 · INCLUDED IN 5-COURSE BUNDLE ($19)</div><h3>Marketing Frameworks Study Deck</h3><p>STP segmentation, customer value proposition, B2B vs B2C buying cycles, and retention economics.</p><a class="card-cta" href="https://kakdiko.gumroad.com/l/soszt" target="_blank" rel="noopener">Get Complete 5-Course Bundle ($19)</a></div>
+      <div class="card"><div class="meta">DECK #06 · ARTHUR'S FIELD NOTES · $12</div><h3>Quiet Focus &amp; Habit Systems Kit</h3><p>Attention residue, spacing effect, testing effect, and friction design built as 1-page printable field notes.</p><a class="card-cta" href="https://kakdiko.gumroad.com/l/upyjj" target="_blank" rel="noopener">Buy Kit on Gumroad ($12)</a></div>
     </div>
     <footer>Clara's Syllabus &amp; Arthur's Field Notes (Track 04) · 28 Dual-Language Shorts + 2 Full 1080p Crash Courses produced.</footer>
   </div>

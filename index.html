@@ -27,6 +27,17 @@
     .card-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
     .card-actions a { font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--ink); padding-bottom:2px; }
     .card-actions a.primary-link { color:var(--accent); border-color:var(--accent); }
+    .catalog-section { margin-top:48px; padding-top:32px; border-top:1px solid var(--line); }
+    .catalog-section h2 { margin:0 0 8px; font-size:28px; }
+    .catalog-sub { margin:0 0 20px; color:var(--muted); font-size:14px; }
+    .store-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
+    .store-item { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .store-item-info { min-width:0; }
+    .store-item-title { font-weight:600; font-size:14px; margin:0 0 2px; }
+    .store-item-meta { font-family:ui-monospace,SFMono-Regular,monospace; font-size:12px; color:var(--sage); }
+    .store-buy { flex-shrink:0; padding:8px 12px; border-radius:6px; background:var(--accent); color:var(--white); text-decoration:none; font-size:12px; font-weight:600; }
+    .store-buy:hover { background:var(--accent-h); }
+    .store-buy.free { background:var(--sage); }
     footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
   </style>
 </head>
@@ -37,7 +48,8 @@
       <h1>Six Evergreen Creative Product &amp; Service Lines</h1>
       <p class="lead">Commercial product video ads, web-ready looping backdrops, Spotify Canvas visuals, layered SVG &amp; sticker packs, visual study decks, and seven free Google Flow studio tools.</p>
       <div class="links">
-        <a class="btn btn-primary" href="https://fastwork.com/user/5our7o?tab=services" target="_blank" rel="noopener">Hire on Fastwork (USD)</a>
+        <a class="btn btn-primary" href="https://kakdiko.gumroad.com" target="_blank" rel="noopener">Shop All 15 Releases on Gumroad</a>
+        <a class="btn btn-secondary" href="https://fastwork.com/user/5our7o?tab=services" target="_blank" rel="noopener">Hire on Fastwork (USD)</a>
         <a class="btn btn-secondary" href="https://www.behance.net/dickymnokori" target="_blank" rel="noopener">Behance Case Studies</a>
         <a class="btn btn-secondary" href="https://au.pinterest.com/dnokorizqia/" target="_blank" rel="noopener">Pinterest Visual Boards</a>
         <a class="btn btn-secondary" href="https://github.com/diko23/archival-craft-flow-studio/releases/tag/v1.0.0" target="_blank" rel="noopener">Free Sample Downloads (v1.0.0)</a>
@@ -49,8 +61,8 @@
         <h2>Paper &amp; Ink Studio</h2>
         <p>GoodNotes RGBA sticker packs, 300 DPI gallery wall print sets, and editable layered SVG cut files across six evergreen collections.</p>
         <div class="card-actions">
-          <a class="primary-link" href="./track-01-assets/">Open Catalog</a>
-          <a href="https://github.com/diko23/archival-craft-flow-studio/releases/download/v1.0.0/Paper_Ink_Utility_TimeBlocking_Starter_6Pack_2K.zip">Free 6-Pack ZIP</a>
+          <a class="primary-link" href="./track-01-assets/">Open Catalog (6 Packs)</a>
+          <a href="https://kakdiko.gumroad.com/l/hupdc" target="_blank" rel="noopener">Free 6-Pack ($0+ Gumroad)</a>
         </div>
       </article>
       <article class="card">
@@ -68,7 +80,8 @@
         <p>75 looping motion backgrounds delivered in 1080p MP4, lightweight VP9 WebM (&lt;2MB), and WebP poster frames for Framer, Webflow, and React.</p>
         <div class="card-actions">
           <a class="primary-link" href="./track-03-stillform/">Browse 75 Loops</a>
-          <a href="https://github.com/diko23/archival-craft-flow-studio/releases/download/v1.0.0/Stillform-Free-5-Clip-Sample-Pack.zip">Free 5-Clip Sample</a>
+          <a href="https://kakdiko.gumroad.com/l/ayvps" target="_blank" rel="noopener">All 75 Vault ($79)</a>
+          <a href="https://kakdiko.gumroad.com/l/ojgzlh" target="_blank" rel="noopener">Free 5-Clip Sample ($0+)</a>
         </div>
       </article>
       <article class="card">
@@ -77,7 +90,8 @@
         <p>Dual-language micro-courses paired with printable summary PDFs and Anki spaced-repetition decks for finance, SQL, Python, AI, and focus habits.</p>
         <div class="card-actions">
           <a class="primary-link" href="./track-04-academy/">Explore Study Decks</a>
-          <a href="https://github.com/diko23/archival-craft-flow-studio/releases/download/v1.0.0/FIN01_us_final.mp4">Watch FIN01 Sample</a>
+          <a href="https://kakdiko.gumroad.com/l/soszt" target="_blank" rel="noopener">5-Course Bundle ($19)</a>
+          <a href="https://kakdiko.gumroad.com/l/upyjj" target="_blank" rel="noopener">Arthur's Kit ($12)</a>
         </div>
       </article>
       <article class="card">
@@ -95,13 +109,38 @@
         <p>8-second vertical Spotify Canvas loops, ProPresenter worship &amp; VJ stage packs, plus a free browser-based Spotify Canvas Safe-Zone Checker.</p>
         <div class="card-actions">
           <a class="primary-link" href="./track-06-monograph/">Open Portfolio</a>
+          <a href="https://kakdiko.gumroad.com/l/tkcblr" target="_blank" rel="noopener">Buy 20 VJ Loops ($19)</a>
           <a href="./track-06-monograph/safe-zone-checker/">Safe-Zone Checker</a>
         </div>
       </article>
     </main>
+
+    <section class="catalog-section" id="gumroad-store">
+      <div class="kicker">Direct Instant-Download Checkout · 15 Live Gumroad Products</div>
+      <h2>Buy Any Pack Directly on Gumroad</h2>
+      <p class="catalog-sub">Every paid pack and free starter kit below is live on Gumroad with instant ZIP delivery.</p>
+      <div class="store-list">
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Paper &amp; Ink Utility: 24 Productivity Stickers</div><div class="store-item-meta">Track 01 · 2K PNG RGBA · $9</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/lxmxu" target="_blank" rel="noopener">Buy $9</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Cozy Bookish Cafe: 24 Planner Stickers</div><div class="store-item-meta">Track 01 · 2K PNG RGBA · $9</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/kglxvv" target="_blank" rel="noopener">Buy $9</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Architectural Quietude: 14 Gallery Prints</div><div class="store-item-meta">Track 01 · 300 DPI · $16</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/ufgbie" target="_blank" rel="noopener">Buy $16</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Botanical &amp; Apothecary: 12 Archival Prints</div><div class="store-item-meta">Track 01 · 2:3 2K · $15</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/xbtrci" target="_blank" rel="noopener">Buy $15</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Professions &amp; Hobbies: 25 Layered SVGs</div><div class="store-item-meta">Track 01 · SVG + PNG · $19</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/mhess" target="_blank" rel="noopener">Buy $19</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Culinary &amp; Coffee: 12 Layered SVGs</div><div class="store-item-meta">Track 01 · SVG + PNG · $14</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/jaeesj" target="_blank" rel="noopener">Buy $14</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Stillform Batch 01: 25 Architectural Loops</div><div class="store-item-meta">Track 03 · 1080p MP4 + WebM · $29</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/tvnnn" target="_blank" rel="noopener">Buy $29</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Stillform Batch 02: 25 Corporate SaaS Loops</div><div class="store-item-meta">Track 03 · 1080p MP4 + WebM · $39</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/ounbdm" target="_blank" rel="noopener">Buy $39</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Stillform Batch 03: 25 Nature Ambient Loops</div><div class="store-item-meta">Track 03 · 1080p MP4 + WebM · $29</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/cgjqw" target="_blank" rel="noopener">Buy $29</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">All-Access Studio Vault: All 75 Motion Loops</div><div class="store-item-meta">Track 03 · Complete 3-Pack Vault · $79</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/ayvps" target="_blank" rel="noopener">Buy $79</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Clara's Syllabus: Complete 5-Course Bundle</div><div class="store-item-meta">Track 04 · 5 PDF Decks + Anki · $19</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/soszt" target="_blank" rel="noopener">Buy $19</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Arthur's Field Notes: Quiet Focus Kit v1</div><div class="store-item-meta">Track 04 · 10-Card Printable PDF · $12</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/upyjj" target="_blank" rel="noopener">Buy $12</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">MONOGRAPH 01: 20 Stage &amp; VJ Loops (8s)</div><div class="store-item-meta">Track 06 · 16:9 H.264 MP4 · $19</div></div><a class="store-buy" href="https://kakdiko.gumroad.com/l/tkcblr" target="_blank" rel="noopener">Buy $19</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Paper &amp; Ink: 6 Time-Blocking Starter Pack</div><div class="store-item-meta">Track 01 · Free Starter Pack · $0+</div></div><a class="store-buy free" href="https://kakdiko.gumroad.com/l/hupdc" target="_blank" rel="noopener">Get $0+</a></div>
+        <div class="store-item"><div class="store-item-info"><div class="store-item-title">Stillform: 5 Free Architectural Motion Loops</div><div class="store-item-meta">Track 03 · Free Sample Pack · $0+</div></div><a class="store-buy free" href="https://kakdiko.gumroad.com/l/ojgzlh" target="_blank" rel="noopener">Get $0+</a></div>
+      </div>
+    </section>
+
     <footer>
       <span>Archival Craft &amp; Motion Studio</span>
-      <span>Built with Google Flow Ultra · Hosted on Vercel &amp; GitHub Pages</span>
+      <span>Live Checkout on Gumroad · Hosted on GitHub Pages</span>
     </footer>
   </div>
 </body>

@@ -12,7 +12,7 @@ const PACKS = {
   architectural: {
     title: "Pack 01: Architectural & Product Loops (25)",
     price: "$29 USD",
-    cta: "Open Pack 01 on Gumroad ($29)",
+    cta: "Buy Pack 01 on Gumroad ($29)",
     summary: "Twenty-five static-camera studio backdrops (travertine podiums, water caustics, silk, botanical shadows, frosted glass) with Extended Agency License option ($149) on Gumroad.",
     artifact: "releases/Stillform-Batch01-25-Architectural-Product-Loops.zip (196 MB)",
     features: [
@@ -24,34 +24,34 @@ const PACKS = {
   },
   corporate: {
     title: "Pack 02: Clean Corporate & SaaS Motion (25)",
-    price: "$29 USD",
-    cta: "Open Pack 02 on Gumroad ($29)",
+    price: "$39 USD",
+    cta: "Buy Pack 02 on Gumroad ($39)",
     summary: "Twenty-five subtle architectural glass, brushed titanium, and dark slate motion backgrounds engineered for high text readability behind SaaS hero headlines and keynote slides.",
     artifact: "releases/Stillform-Batch02-25-Clean-Corporate-Motion-Loops.zip (118.5 MB)",
     features: [
       "25x 1080p silent H.264 MP4 files (118.5 MB ZIP)",
       "25x 720p VP9 WebM loops + 25x WebP poster frames",
       "HTML / React / Framer video embed guide",
-      "Standard ($29) or Extended Agency ($149) commercial rights"
+      "Standard ($39) or Extended Agency ($149) commercial rights"
     ]
   },
   nature: {
     title: "Pack 03: Timeless Nature & Ambient Loops (25)",
-    price: "$24 USD",
-    cta: "Open Pack 03 on Gumroad ($24)",
+    price: "$29 USD",
+    cta: "Buy Pack 03 on Gumroad ($29)",
     summary: "Twenty-five natural cinema-graded loops (mountain mist, rain on dark glass, ocean swells, sunlit forest canopy, hearth embers) for wellness apps, hospitality, and video essays.",
     artifact: "releases/Stillform-Batch03-25-Timeless-Nature-Ambient-Loops.zip (271.4 MB)",
     features: [
       "25x 1080p silent H.264 MP4 files (271.4 MB ZIP)",
       "25x 720p VP9 WebM loops + 25x WebP poster frames",
       "HTML / React / Framer video embed guide",
-      "Standard ($24) or Extended Agency ($129) commercial rights"
+      "Standard ($29) or Extended Agency ($134) commercial rights"
     ]
   },
   vault: {
     title: "All-Access Studio Vault (All 75 Loops)",
     price: "$79 USD",
-    cta: "Get All 75 Loops ($79)",
+    cta: "Buy All 75 Vault on Gumroad ($79)",
     summary: "Complete 3-collection library combining Architectural Product, Clean Corporate SaaS, and Timeless Nature packs in one studio download.",
     artifact: "All 3 ZIP archives (586 MB combined: Batch 01 + Batch 02 + Batch 03)",
     features: [
@@ -324,7 +324,7 @@ briefForm.addEventListener("submit", (e) => {
 
   feedbackEl.hidden = false;
   feedbackEl.className = "form-feedback is-success";
-  feedbackEl.textContent = `Brief formatted for ${name} (${email}). Connect your live studio email endpoint before public launch to receive submissions directly.`;
+  feedbackEl.innerHTML = `Brief prepared for ${name} (${email}). Submit your custom 20-loop order directly via <a href="https://fastwork.com/user/5our7o?tab=services" target="_blank" rel="noopener">Fastwork Studio</a>.`;
   briefForm.reset();
 });
 
