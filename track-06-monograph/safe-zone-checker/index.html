@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Canvas Safe-Zone Checker | Monograph Music Visuals</title>
+  <meta name="description" content="Check your 9:16 Spotify Canvas video or artwork against Spotify mobile player controls before uploading to Spotify for Artists." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F7F4EE;
+      --bg-linen: #EFEAE0;
+      --bg-white: #FFFFFF;
+      --ink-primary: #1C1B18;
+      --ink-muted: #57534E;
+      --border-stone: #DDD6CA;
+      --accent-terracotta: #C2412D;
+      --accent-terracotta-hover: #9E3322;
+      --status-sage: #2F5D50;
+      --status-sage-bg: #E6F0EC;
+      --status-ochre: #B45309;
+      --status-ochre-bg: #FEF3C7;
+      --status-error: #991B1B;
+      --status-error-bg: #FEE2E2;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a[href], label[for], input[type="checkbox"] {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink-primary);
+      outline-offset: 2px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-stone);
+      background-color: var(--bg-paper);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 8px 4px;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      background-color: var(--ink-primary);
+      color: var(--bg-white);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: #33312B;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    .intro {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .control-rail {
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-stone);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .panel-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0 0 10px;
+    }
+
+    .upload-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 132px;
+      padding: 20px 16px;
+      background-color: var(--bg-white);
+      border: 1px dashed #B8AFA1;
+      border-radius: 6px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .upload-zone.drag-over {
+      border-color: var(--accent-terracotta);
+      background-color: #FDF8F6;
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .upload-primary {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .upload-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .sample-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      min-height: 44px;
+      padding: 8px 12px;
+      background-color: var(--bg-white);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-stone);
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-primary);
+      background-color: #FAF8F4;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .field input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      background-color: var(--bg-white);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-stone);
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 8px 12px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-stone);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ink-primary);
+    }
+
+    .error-banner {
+      display: none;
+      padding: 12px 14px;
+      background-color: var(--status-error-bg);
+      color: var(--status-error);
+      border: 1px solid #FCA5A5;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    .stage-panel {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-stone);
+      border-radius: 8px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .phone-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 288px;
+      min-width: 0;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background-color: #121211;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 6px solid #1C1B18;
+      user-select: none;
+    }
+
+    .media-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .media-layer.visible {
+      display: block;
+    }
+
+    .empty-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      color: #D6D3CD;
+      background-color: #181715;
+    }
+
+    .empty-stage.hidden {
+      display: none;
+    }
+
+    .empty-stage-ratio {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #A8A29E;
+      margin-bottom: 8px;
+    }
+
+    .empty-stage-text {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Safe-Zone Overlay */
+    .safezone-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .safezone-overlay.hidden {
+      display: none;
+    }
+
+    .zone-top {
+      height: 14%;
+      background-color: rgba(194, 65, 45, 0.28);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 4px 8px;
+    }
+
+    .zone-hero {
+      height: 58%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 6px 8px;
+    }
+
+    .zone-bottom {
+      height: 28%;
+      background-color: rgba(194, 65, 45, 0.28);
+      border-top: 1px dashed rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 6px 8px;
+    }
+
+    .zone-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #FFFFFF;
+      background-color: rgba(28, 27, 24, 0.78);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* Spotify Mobile UI Overlay */
+    .spotify-ui {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 18px 20px;
+      color: #FFFFFF;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.48) 0%,
+        rgba(0, 0, 0, 0) 20%,
+        rgba(0, 0, 0, 0) 64%,
+        rgba(0, 0, 0, 0.76) 100%
+      );
+    }
+
+    .spotify-ui.hidden {
+      display: none;
+    }
+
+    .sp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    .sp-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sp-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sp-track {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 205px;
+    }
+
+    .sp-artist {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 205px;
+    }
+
+    .sp-bar {
+      width: 100%;
+      height: 3px;
+      background-color: rgba(255, 255, 255, 0.28);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .sp-bar-fill {
+      width: 38%;
+      height: 100%;
+      background-color: #FFFFFF;
+    }
+
+    .sp-times {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.75);
+      margin-top: -6px;
+    }
+
+    .sp-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px;
+      font-size: 13px;
+    }
+
+    .sp-play-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      color: #121211;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .video-controls-bar {
+      display: none;
+      width: 100%;
+      gap: 8px;
+    }
+
+    .video-controls-bar.visible {
+      display: flex;
+    }
+
+    .diagnostics-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .diag-heading {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .spec-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-stone);
+      vertical-align: middle;
+    }
+
+    .spec-table th {
+      color: var(--ink-muted);
+      font-weight: 500;
+      width: 42%;
+      padding-right: 12px;
+    }
+
+    .spec-table td {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .badge-pass {
+      background-color: var(--status-sage-bg);
+      color: var(--status-sage);
+    }
+
+    .badge-warn {
+      background-color: var(--status-ochre-bg);
+      color: var(--status-ochre);
+    }
+
+    .badge-fail {
+      background-color: var(--status-error-bg);
+      color: var(--status-error);
+    }
+
+    .badge-neutral {
+      background-color: var(--bg-linen);
+      color: var(--ink-muted);
+    }
+
+    .rules-box {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-stone);
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    .rules-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .rules-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .offer-strip {
+      margin-top: 40px;
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-stone);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .offer-copy {
+      max-width: 640px;
+    }
+
+    .offer-copy h2 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .offer-copy p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .btn-terracotta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      background-color: var(--accent-terracotta);
+      color: var(--bg-white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-terracotta:hover {
+      background-color: var(--accent-terracotta-hover);
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      border-top: 1px solid var(--border-stone);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-panel {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        padding: 18px;
+      }
+      .diagnostics-column {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 28px 16px 56px;
+      }
+      .control-rail {
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#checker" class="brand">
+        <span class="brand-name">Monograph Visuals</span>
+        <span class="brand-sub">9:16 Safe-Zone Tool</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#specs" class="nav-link">Spotify Specs</a>
+        <a href="#order-canvas" class="nav-cta">Order Custom Loop ($35)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="checker">
+    <section class="intro">
+      <h1>Spotify Canvas Safe-Zone Checker</h1>
+      <p>
+        Drop your vertical video or cover artwork below to inspect how Spotify mobile player controls sit over your frame. Files stay in your browser and are never uploaded to a server.
+      </p>
+    </section>
+
+    <section class="workspace-grid" aria-label="Canvas checker workspace">
+      <aside class="control-rail">
+        <div>
+          <h2 class="panel-title">1. Load Canvas Media</h2>
+          <div class="upload-zone" id="dropZone">
+            <input type="file" id="fileInput" accept="video/mp4,video/webm,video/quicktime,image/png,image/jpeg,image/webp" aria-label="Upload 9:16 video or image file" />
+            <span class="upload-primary">Drop MP4, MOV, PNG, or JPG</span>
+            <span class="upload-hint">or click to browse local files</span>
+          </div>
+          <div class="sample-row">
+            <button type="button" class="btn-secondary" id="loadSampleBtn">Load 9:16 Demo Frame</button>
+            <button type="button" class="btn-secondary" id="clearMediaBtn" disabled>Reset</button>
+          </div>
+        </div>
+
+        <div class="error-banner" id="errorBanner" role="alert"></div>
+
+        <div class="field-group">
+          <h2 class="panel-title">2. Test Track Metadata</h2>
+          <div class="field">
+            <label for="trackInput">Track Title</label>
+            <input type="text" id="trackInput" value="Late Tape Study (Instrumental)" maxlength="48" />
+          </div>
+          <div class="field">
+            <label for="artistInput">Artist Name</label>
+            <input type="text" id="artistInput" value="Monograph Lo-Fi Sessions" maxlength="40" />
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <h2 class="panel-title">3. Overlay Controls</h2>
+          <label class="toggle-item" for="toggleSpotifyUi">
+            <span>Show Spotify Mobile UI</span>
+            <input type="checkbox" id="toggleSpotifyUi" checked />
+          </label>
+          <label class="toggle-item" for="toggleSafeZone">
+            <span>Show 14% / 28% Safe-Zone Guides</span>
+            <input type="checkbox" id="toggleSafeZone" checked />
+          </label>
+        </div>
+      </aside>
+
+      <div class="stage-panel">
+        <div class="phone-column">
+          <div class="phone-frame" aria-label="Mobile Spotify Canvas preview">
+            <div class="empty-stage" id="emptyStage">
+              <span class="empty-stage-ratio">9:16 / 1080x1920</span>
+              <p class="empty-stage-text">Upload an 8-second MP4 or vertical still frame to test framing against Spotify controls.</p>
+            </div>
+
+            <img id="previewImage" class="media-layer" alt="Uploaded Canvas still frame preview" />
+            <video id="previewVideo" class="media-layer" loop muted playsinline></video>
+
+            <div class="safezone-overlay" id="safezoneOverlay" aria-hidden="true">
+              <div class="zone-top"><span class="zone-tag">Top 14% Header</span></div>
+              <div class="zone-hero"><span class="zone-tag">Center Hero Band (58%)</span></div>
+              <div class="zone-bottom"><span class="zone-tag">Bottom 28% Player UI</span></div>
+            </div>
+
+            <div class="spotify-ui" id="spotifyUi" aria-hidden="true">
+              <div class="sp-top">
+                <span>v</span>
+                <span>PLAYING FROM ALBUM</span>
+                <span>...</span>
+              </div>
+              <div class="sp-bottom">
+                <div class="sp-meta-row">
+                  <div>
+                    <div class="sp-track" id="displayTrack">Late Tape Study (Instrumental)</div>
+                    <div class="sp-artist" id="displayArtist">Monograph Lo-Fi Sessions</div>
+                  </div>
+                  <span>+</span>
+                </div>
+                <div class="sp-bar"><div class="sp-bar-fill"></div></div>
+                <div class="sp-times">
+                  <span>1:04</span>
+                  <span>-1:42</span>
+                </div>
+                <div class="sp-controls">
+                  <span>&lt;&gt;</span>
+                  <span>|&lt;</span>
+                  <span class="sp-play-circle">||</span>
+                  <span>&gt;|</span>
+                  <span>O</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-controls-bar" id="videoControlsBar">
+            <button type="button" class="btn-secondary" id="playPauseBtn">Pause Loop</button>
+          </div>
+        </div>
+
+        <div class="diagnostics-column" id="specs">
+          <h2 class="diag-heading">Spotify Upload Diagnostics</h2>
+
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th>File Name</th>
+                <td id="diagFile">No file loaded</td>
+              </tr>
+              <tr>
+                <th>Dimensions</th>
+                <td id="diagRes">-</td>
+              </tr>
+              <tr>
+                <th>Aspect Ratio (9:16)</th>
+                <td id="diagRatio"><span class="badge badge-neutral">Waiting</span></td>
+              </tr>
+              <tr>
+                <th>Height (&gt;= 720px)</th>
+                <td id="diagHeight"><span class="badge badge-neutral">Waiting</span></td>
+              </tr>
+              <tr>
+                <th>Duration (3.0s to 8.0s)</th>
+                <td id="diagDuration"><span class="badge badge-neutral">Waiting</span></td>
+              </tr>
+              <tr>
+                <th>Format</th>
+                <td id="diagFormat">-</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="rules-box">
+            <h3>Spotify for Artists Requirements</h3>
+            <ul>
+              <li>Vertical 9:16 ratio, minimum 720px tall (1080x1920 recommended).</li>
+              <li>Length between 3 and 8 seconds as an MP4 (H.264) or static JPG.</li>
+              <li>Keep all text, logos, and URLs out of the frame so they do not clash with Spotify metadata.</li>
+              <li>Keep focal action inside the center 58% band (avoiding top 14% and bottom 28%).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer-strip" id="order-canvas">
+      <div class="offer-copy">
+        <h2>Need a custom 8-second loop built around this safe zone?</h2>
+        <p>
+          We design 35mm analog, lo-fi, indie, and minimal electronic Spotify Canvas loops (9:16 muted H.264 MP4) with still-frame approval before animating. 48-hour delivery, starting at $25 from your cover art or $45 with matching 2K cover art.
+        </p>
+      </div>
+      <a href="https://fastwork.com/user/5our7o?tab=services?subject=Spotify%20Canvas%20Loop%20Inquiry" class="btn-terracotta">
+        Request a Canvas Preview ($35)
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <span>Monograph Visuals: Evergreen Music &amp; Stage Loops</span>
+    <span>100% client-side inspection. Replace the mailto link with your live Fiverr or Stripe URL before publishing.</span>
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const dropZone = document.getElementById("dropZone");
+    const loadSampleBtn = document.getElementById("loadSampleBtn");
+    const clearMediaBtn = document.getElementById("clearMediaBtn");
+    const errorBanner = document.getElementById("errorBanner");
+
+    const previewImage = document.getElementById("previewImage");
+    const previewVideo = document.getElementById("previewVideo");
+    const emptyStage = document.getElementById("emptyStage");
+    const videoControlsBar = document.getElementById("videoControlsBar");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+
+    const trackInput = document.getElementById("trackInput");
+    const artistInput = document.getElementById("artistInput");
+    const displayTrack = document.getElementById("displayTrack");
+    const displayArtist = document.getElementById("displayArtist");
+
+    const toggleSpotifyUi = document.getElementById("toggleSpotifyUi");
+    const toggleSafeZone = document.getElementById("toggleSafeZone");
+    const spotifyUi = document.getElementById("spotifyUi");
+    const safezoneOverlay = document.getElementById("safezoneOverlay");
+
+    const diagFile = document.getElementById("diagFile");
+    const diagRes = document.getElementById("diagRes");
+    const diagRatio = document.getElementById("diagRatio");
+    const diagHeight = document.getElementById("diagHeight");
+    const diagDuration = document.getElementById("diagDuration");
+    const diagFormat = document.getElementById("diagFormat");
+
+    let currentObjectUrl = null;
+
+    function showError(msg) {
+      errorBanner.textContent = msg;
+      errorBanner.classList.add("visible");
+    }
+
+    function clearError() {
+      errorBanner.textContent = "";
+      errorBanner.classList.remove("visible");
+    }
+
+    function makeBadge(label, type) {
+      return `<span class="badge badge-${type}">${label}</span>`;
+    }
+
+    function updateDiagnostics({ name, width, height, duration, format, isVideo }) {
+      diagFile.textContent = name;
+      diagRes.textContent = `${width} x ${height} px`;
+      diagFormat.textContent = format;
+
+      const ratio = width / height;
+      const ratioPass = ratio >= 0.54 && ratio <= 0.59;
+      diagRatio.innerHTML = ratioPass
+        ? makeBadge(`PASS (${ratio.toFixed(3)})`, "pass")
+        : makeBadge(`CHECK (${ratio.toFixed(3)}, need 0.563)`, "warn");
+
+      const heightPass = height >= 720;
+      diagHeight.innerHTML = heightPass
+        ? makeBadge(`PASS (${height}px)`, "pass")
+        : makeBadge(`TOO SMALL (${height}px < 720px)`, "fail");
+
+      if (isVideo) {
+        const durPass = duration >= 3.0 && duration <= 8.05;
+        diagDuration.innerHTML = durPass
+          ? makeBadge(`PASS (${duration.toFixed(2)}s)`, "pass")
+          : makeBadge(`TRIM NEEDED (${duration.toFixed(2)}s)`, "fail");
+      } else {
+        diagDuration.innerHTML = makeBadge("Static Still Frame", "neutral");
+      }
+    }
+
+    function resetMedia() {
+      clearError();
+      if (currentObjectUrl) {
+        URL.revokeObjectURL(currentObjectUrl);
+        currentObjectUrl = null;
+      }
+      previewVideo.pause();
+      previewVideo.removeAttribute("src");
+      previewVideo.classList.remove("visible");
+      previewImage.removeAttribute("src");
+      previewImage.classList.remove("visible");
+      videoControlsBar.classList.remove("visible");
+      emptyStage.classList.remove("hidden");
+      clearMediaBtn.disabled = true;
+      fileInput.value = "";
+
+      diagFile.textContent = "No file loaded";
+      diagRes.textContent = "-";
+      diagFormat.textContent = "-";
+      diagRatio.innerHTML = makeBadge("Waiting", "neutral");
+      diagHeight.innerHTML = makeBadge("Waiting", "neutral");
+      diagDuration.innerHTML = makeBadge("Waiting", "neutral");
+    }
+
+    function handleFile(file) {
+      clearError();
+      if (!file) return;
+
+      const isVideo = file.type.startsWith("video/");
+      const isImage = file.type.startsWith("image/");
+
+      if (!isVideo && !isImage) {
+        showError("Unsupported file type. Please load an MP4, MOV, WebM, PNG, JPG, or WebP file.");
+        return;
+      }
+
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = URL.createObjectURL(file);
+
+      emptyStage.classList.add("hidden");
+      clearMediaBtn.disabled = false;
+
+      if (isImage) {
+        previewVideo.pause();
+        previewVideo.classList.remove("visible");
+        videoControlsBar.classList.remove("visible");
+
+        previewImage.onload = () => {
+          updateDiagnostics({
+            name: file.name,
+            width: previewImage.naturalWidth,
+            height: previewImage.naturalHeight,
+            duration: 0,
+            format: file.type.replace("image/", "").toUpperCase(),
+            isVideo: false
+          });
+        };
+        previewImage.onerror = () => {
+          showError("Could not read this image file. Try another PNG or JPG.");
+          resetMedia();
+        };
+        previewImage.src = currentObjectUrl;
+        previewImage.classList.add("visible");
+      } else {
+        previewImage.classList.remove("visible");
+        previewVideo.onloadedmetadata = () => {
+          updateDiagnostics({
+            name: file.name,
+            width: previewVideo.videoWidth,
+            height: previewVideo.videoHeight,
+            duration: previewVideo.duration,
+            format: file.type.replace("video/", "").toUpperCase(),
+            isVideo: true
+          });
+          const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!prefersReduced) {
+            previewVideo.play().catch(() => {});
+            playPauseBtn.textContent = "Pause Loop";
+          } else {
+            playPauseBtn.textContent = "Play Loop";
+          }
+          videoControlsBar.classList.add("visible");
+        };
+        previewVideo.onerror = () => {
+          showError("Could not decode this video in the browser. Use H.264 MP4 format.");
+          resetMedia();
+        };
+        previewVideo.src = currentObjectUrl;
+        previewVideo.classList.add("visible");
+      }
+    }
+
+    function loadBuiltInDemo() {
+      clearError();
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const ctx = canvas.getContext("2d");
+
+      // Warm analog desk palette from DESIGN.md
+      ctx.fillStyle = "#1F1B18";
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Rain window in upper-mid center hero band
+      ctx.fillStyle = "#2E353B";
+      ctx.fillRect(140, 290, 800, 740);
+      ctx.strokeStyle = "#161412";
+      ctx.lineWidth = 18;
+      ctx.strokeRect(140, 290, 800, 740);
+
+      // Warm amber tungsten glow in Center Hero Band (14% - 72%)
+      const grad = ctx.createRadialGradient(540, 960, 40, 540, 960, 460);
+      grad.addColorStop(0, "rgba(217, 130, 43, 0.85)");
+      grad.addColorStop(0.55, "rgba(184, 83, 55, 0.25)");
+      grad.addColorStop(1, "rgba(31, 27, 24, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 300, 1080, 1150);
+
+      // Cassette deck silhouette centered in safe zone
+      ctx.fillStyle = "#3A3532";
+      ctx.fillRect(240, 1060, 600, 240);
+      ctx.fillStyle = "#D9822B";
+      ctx.fillRect(280, 1105, 520, 110);
+      ctx.fillStyle = "#1C1B18";
+      ctx.beginPath();
+      ctx.arc(430, 1160, 32, 0, Math.PI * 2);
+      ctx.arc(650, 1160, 32, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Quiet dark desk in bottom 28% for Spotify controls
+      ctx.fillStyle = "#151311";
+      ctx.fillRect(0, 1360, 1080, 560);
+
+      previewVideo.pause();
+      previewVideo.classList.remove("visible");
+      videoControlsBar.classList.remove("visible");
+      emptyStage.classList.add("hidden");
+      clearMediaBtn.disabled = false;
+
+      previewImage.onload = () => {
+        updateDiagnostics({
+          name: "demo_lofi_safezone_9x16.png",
+          width: 1080,
+          height: 1920,
+          duration: 0,
+          format: "PNG (Built-in Demo)",
+          isVideo: false
+        });
+      };
+      previewImage.src = canvas.toDataURL("image/png");
+      previewImage.classList.add("visible");
+    }
+
+    fileInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+    loadSampleBtn.addEventListener("click", loadBuiltInDemo);
+    clearMediaBtn.addEventListener("click", resetMedia);
+
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("drag-over");
+    });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag-over"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("drag-over");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    trackInput.addEventListener("input", () => {
+      displayTrack.textContent = trackInput.value.trim() || "Untitled Track";
+    });
+    artistInput.addEventListener("input", () => {
+      displayArtist.textContent = artistInput.value.trim() || "Independent Artist";
+    });
+
+    toggleSpotifyUi.addEventListener("change", () => {
+      spotifyUi.classList.toggle("hidden", !toggleSpotifyUi.checked);
+    });
+    toggleSafeZone.addEventListener("change", () => {
+      safezoneOverlay.classList.toggle("hidden", !toggleSafeZone.checked);
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (previewVideo.paused) {
+        previewVideo.play().catch(() => {});
+        playPauseBtn.textContent = "Pause Loop";
+      } else {
+        previewVideo.pause();
+        playPauseBtn.textContent = "Play Loop";
+      }
+    });
+  </script>
+</body>
+</html>

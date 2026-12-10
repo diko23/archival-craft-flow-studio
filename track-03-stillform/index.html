@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stillform Studio | 75 Commercial Motion Backdrops (MP4 + WebM)</title>
+  <meta name="description" content="Seventy-five static-camera continuous motion backdrops across Architectural, Corporate SaaS, and Timeless Nature collections. 1080p silent MP4 and compressed VP9 WebM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to motion catalog</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Stillform Studio home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Stillform Studio</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#catalog">Catalog (75)</a>
+        <a href="#specs">Technical Specs</a>
+        <a href="#licensing">Pricing &amp; Packs</a>
+        <a href="#custom-vault">Custom Vault</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">3 Evergreen Collections · 75 Continuous Loops</p>
+          <h1 id="hero-heading">Quiet motion backdrops built for products and typography.</h1>
+          <p class="hero-lead">
+            Seventy-five static-camera continuous video loops across Architectural Product, Clean Corporate SaaS, and Timeless Nature sets.
+            Delivered in both 1080p H.264 MP4 for video editors and compressed VP9 WebM for fast hero sections.
+            Zero human faces, zero watermarks, zero logos.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#licensing">Browse Packs ($24–$79)</a>
+            <button type="button" class="btn btn-secondary" id="open-sample-btn">Get 5 Free Sample Loops</button>
+          </div>
+          <dl class="hero-facts" aria-label="Collection technical summary">
+            <div>
+              <dt>Resolution</dt>
+              <dd class="mono">1920x1080 MP4 · 720p WebM</dd>
+            </div>
+            <div>
+              <dt>Duration</dt>
+              <dd class="mono">8.0s Continuous Loop (24fps)</dd>
+            </div>
+            <div>
+              <dt>Audio &amp; Releases</dt>
+              <dd class="mono">Silent Track · Zero Faces</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-frame">
+          <div class="video-mat">
+            <video
+              id="hero-video"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              poster="./assets/posters/lux_001_16x9_loop.webp"
+              width="1280"
+              height="720"
+            >
+              <source src="./assets/webm/lux_001_16x9_loop.webm" type="video/webm" />
+            </video>
+            <button
+              type="button"
+              class="media-toggle"
+              id="hero-play-toggle"
+              aria-pressed="false"
+              aria-label="Pause hero backdrop preview"
+            >
+              Pause Preview
+            </button>
+          </div>
+          <figcaption class="hero-caption">
+            <span class="mono">LUX-001</span>
+            <span>Travertine Podium in Shallow Water · 588 KB WebM</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-heading">
+      <div class="container catalog-layout">
+        <aside class="filter-rail" aria-label="Filter collection">
+          <h2 id="catalog-heading">75-Loop Contact Sheet</h2>
+          <p class="rail-desc">
+            Switch between all three collections or search by material, color tone, or lighting. Hover or click any frame to inspect motion.
+          </p>
+
+          <div class="filter-group" role="group" aria-label="Backdrop collections">
+            <button type="button" class="filter-btn is-active" data-collection="all" aria-pressed="true">
+              <span>All Collections</span>
+              <span class="mono">75</span>
+            </button>
+            <button type="button" class="filter-btn" data-collection="architectural" aria-pressed="false">
+              <span>01 Architectural &amp; Product</span>
+              <span class="mono">25</span>
+            </button>
+            <button type="button" class="filter-btn" data-collection="corporate" aria-pressed="false">
+              <span>02 Clean Corporate &amp; SaaS</span>
+              <span class="mono">25</span>
+            </button>
+            <button type="button" class="filter-btn" data-collection="nature" aria-pressed="false">
+              <span>03 Timeless Nature</span>
+              <span class="mono">25</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <label for="clip-search">Filter by material, mood, or ID</label>
+            <input
+              id="clip-search"
+              type="search"
+              placeholder="e.g. travertine, glass, mist, rain"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="rail-status">
+            <span id="visible-count" class="mono">Showing 75 of 75 clips</span>
+            <button type="button" class="text-btn" id="toggle-all-motion">Pause All Playing</button>
+          </div>
+        </aside>
+
+        <div class="catalog-stage">
+          <div id="catalog-loading" class="state-panel" hidden>
+            <p class="mono">Loading contact sheet...</p>
+          </div>
+          <div id="catalog-empty" class="state-panel" hidden>
+            <h3>No matching backdrops</h3>
+            <p>No clips match your current filter. Reset the search to inspect all 75 loops.</p>
+            <button type="button" class="btn btn-secondary" id="reset-filters-btn">Show All 75 Clips</button>
+          </div>
+          <div id="catalog-grid" class="clip-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs-section" id="specs" aria-labelledby="specs-heading">
+      <div class="container specs-grid">
+        <div>
+          <h2 id="specs-heading">Four delivery formats from one master shoot.</h2>
+          <p class="section-lead">
+            Every clip is exported locally with matched start and end frames, silent audio tracks, and web-ready compression so you never spend time transcoding before publishing.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Deliverable</th>
+                <th scope="col">Format &amp; Resolution</th>
+                <th scope="col">Intended Workflow</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Editing Master</td>
+                <td class="mono">1920x1080 · H.264 MP4 (CRF 16)</td>
+                <td>Premiere Pro, DaVinci Resolve, Final Cut, CapCut</td>
+              </tr>
+              <tr>
+                <td>Web Hero Loop</td>
+                <td class="mono">1280x720 · VP9 WebM (compressed)</td>
+                <td>Framer, Webflow, React, Next.js background video</td>
+              </tr>
+              <tr>
+                <td>Poster Frame</td>
+                <td class="mono">1280x720 · WebP (First Frame)</td>
+                <td>Immediate first paint before video stream buffers</td>
+              </tr>
+              <tr>
+                <td>Commercial Rights</td>
+                <td class="mono">Plain-English License + AI Disclosure</td>
+                <td>Zero human faces, zero trademarks, zero release forms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="licensing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="pricing-header">
+          <div>
+            <h2 id="pricing-heading">Simple licensing for solo brands and client agencies.</h2>
+            <p class="section-lead">Select a collection or the complete 75-loop vault. One-time payment, perpetual royalty-free use.</p>
+          </div>
+          <div class="license-toggle" role="group" aria-label="Pack selector">
+            <button type="button" class="tier-btn is-active" data-pack="architectural" aria-pressed="true">01 Architectural ($29)</button>
+            <button type="button" class="tier-btn" data-pack="corporate" aria-pressed="false">02 Corporate ($29)</button>
+            <button type="button" class="tier-btn" data-pack="nature" aria-pressed="false">03 Nature ($24)</button>
+            <button type="button" class="tier-btn" data-pack="vault" aria-pressed="false">All 75 Vault ($79)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="license-card">
+            <div class="license-top">
+              <h3 id="license-title">Pack 01: Architectural &amp; Product Loops (25)</h3>
+              <p class="price mono" id="license-price">$29 USD</p>
+            </div>
+            <p class="license-summary" id="license-summary">
+              Twenty-five static-camera studio backdrops (travertine podiums, water caustics, silk, botanical shadows, frosted glass) with Extended Agency License option ($149) on Gumroad.
+            </p>
+            <ul class="check-list" id="license-features">
+              <li>25x 1080p silent H.264 MP4 files (196 MB ZIP)</li>
+              <li>25x 720p VP9 WebM loops + 25x WebP poster frames</li>
+              <li>HTML / React / Framer video embed guide</li>
+              <li>Standard ($29) or Extended Agency ($149) commercial rights</li>
+            </ul>
+            <div class="card-actions">
+              <button type="button" class="btn btn-accent" id="primary-checkout-btn">Open Pack 01 on Gumroad ($29)</button>
+              <button type="button" class="btn btn-secondary" id="pricing-sample-btn">Try 5 Free Loops ($0+)</button>
+            </div>
+          </article>
+
+          <article class="stock-card">
+            <h3>Need single clips instead of a full pack?</h3>
+            <p>
+              Individual Full HD 1080p clips from Stillform Studio are distributed for single-project licensing through major stock agencies with full Generative AI disclosure.
+            </p>
+            <dl class="channel-list">
+              <div>
+                <dt>Adobe Stock</dt>
+                <dd>1920x1080 silent MP4 · Single-asset commercial stock licensing (AI-disclosed)</dd>
+              </div>
+              <div>
+                <dt>Vecteezy &amp; MotionElements</dt>
+                <dd>1920x1080 silent MP4 · AI-disclosed video &amp; motion backdrop marketplaces</dd>
+              </div>
+              <div>
+                <dt>Wirestock</dt>
+                <dd>Multi-agency AI-routed distribution to AI-friendly stock partners</dd>
+              </div>
+            </dl>
+            <p class="status-note mono">Status: All 3 commercial ZIP packs packaged (196 MB + 118 MB + 271 MB).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="custom-section" id="custom-vault" aria-labelledby="custom-heading">
+      <div class="container custom-grid">
+        <div>
+          <p class="eyebrow">B2B Studio Service</p>
+          <h2 id="custom-heading">Order 20 Custom Brand Motion Loops ($450).</h2>
+          <p class="section-lead">
+            Send your brand hex palette and material references. Within 48 hours we deliver 20 exclusive continuous-loop backdrops matched to your visual system in 1080p MP4 and WebM.
+          </p>
+          <ul class="check-list">
+            <li>Color-matched to your exact brand hex codes</li>
+            <li>Delivered in 16:9 horizontal and optional 9:16 vertical</li>
+            <li>Exclusive custom set not resold on public microstock</li>
+          </ul>
+        </div>
+
+        <form class="brief-form" id="custom-brief-form" novalidate>
+          <div class="field">
+            <label for="client-name">Your name or agency</label>
+            <input id="client-name" name="clientName" type="text" required placeholder="e.g. Hannah Lin, Northbound Studio" />
+          </div>
+          <div class="field">
+            <label for="client-email">Work email</label>
+            <input id="client-email" name="clientEmail" type="email" required placeholder="name@company.com" />
+          </div>
+          <div class="field">
+            <label for="brand-palette">Brand hex colors &amp; material direction</label>
+            <textarea id="brand-palette" name="brandPalette" rows="3" required placeholder="e.g. #F5F1EB, #23201D, honed limestone, dark smoked glass, 16:9 hero loops"></textarea>
+          </div>
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+          <button type="submit" class="btn btn-primary">Generate Custom Brief ($450)</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand-name">Stillform Studio</p>
+        <p class="footer-note">Architectural, corporate, and natural motion backdrops. AI-generated commercial footage with zero human faces.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog">Catalog (75)</a>
+        <a href="#specs">Specs</a>
+        <a href="#licensing">Pricing</a>
+        <a href="#custom-vault">Custom Vault</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Clip Inspection Modal -->
+  <dialog id="clip-modal" class="clip-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div>
+          <p class="mono modal-id" id="modal-id">LUX-001</p>
+          <h3 id="modal-title">Clip Title</h3>
+        </div>
+        <button type="button" class="icon-close" id="close-modal-btn" aria-label="Close clip preview">Close</button>
+      </div>
+      <div class="modal-video-wrap">
+        <video id="modal-video" loop muted playsinline controls width="1280" height="720"></video>
+      </div>
+      <div class="modal-meta">
+        <p id="modal-desc"></p>
+        <div class="modal-specs mono" id="modal-specs"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="copy-snippet-btn">Copy HTML &lt;video&gt; Snippet</button>
+          <a class="btn btn-secondary" href="#licensing" id="modal-buy-link">Go to Pack Download</a>
+        </div>
+        <p class="copy-status mono" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Checkout / Release Info Modal -->
+  <dialog id="checkout-modal" class="clip-modal checkout-dialog" aria-labelledby="checkout-modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <h3 id="checkout-modal-title">Gumroad Release Ready</h3>
+        <button type="button" class="icon-close" id="close-checkout-btn" aria-label="Close download modal">Close</button>
+      </div>
+      <div class="modal-meta">
+        <p id="checkout-modal-body"></p>
+        <p class="mono status-box" id="checkout-modal-file"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./clips-data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
